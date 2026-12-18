@@ -1,0 +1,474 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #0B0B0C;
+  --color-charcoal: #151516;
+  --color-ivory: #F2EFE8;
+  --color-signal: #F15A24;
+  --color-amber: #E8A044;
+  --color-muted: #898989;
+  --color-line-dark: rgba(255, 255, 255, 0.12);
+  --color-line-light: rgba(11, 11, 12, 0.14);
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --obsidian: #0B0B0C;
+  --charcoal: #151516;
+  --ivory: #F2EFE8;
+  --signal: #F15A24;
+  --amber: #E8A044;
+  --muted: #898989;
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-light: rgba(11, 11, 12, 0.14);
+}
+
+html {
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  scroll-behavior: smooth;
+}
+
+/* Offset anchor jumps so sticky navbar never covers section headings */
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Editorial subtle grain overlay (CSS-only, ultra lightweight) */
+.grain-overlay {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+.grain-overlay-dark {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(11, 11, 12, 0.045) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Architectural hairline blueprint grid */
+.grid-hairline-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.grid-hairline-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 11, 12, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 12, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* 3D Flip Card utilities — crisp zero bleed-through */
+.flip-perspective {
+  perspective: 1400px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle internal scrolling for speaker card back-face content when needed */
+.speaker-card-scroll {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.speaker-card-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.speaker-card-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.speaker-card-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+
+.speaker-card-scroll::-webkit-scrollbar-thumb:hover {
+  background: #F15A24;
+}
+
+/* Marquee animation — smooth, restrained, pauses on hover & reduced motion */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Signal pulse dot */
+@keyframes signal-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.animate-signal-ring {
+  animation: signal-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Terminal blinking cursor */
+@keyframes cursor-blink {
+  0%, 48% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1.05s steps(1, end) infinite;
+}
+
+/* Scroll indicator vertical travel */
+@keyframes scroll-line-drop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scroll-line-drop 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Fine custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2b2e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F15A24;
+}
+
+/* Focus rings for high-craft accessibility */
+:focus-visible {
+  outline: 2px solid #F15A24;
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .animate-signal-ring,
+  .animate-cursor-blink,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+
+  .flip-card-inner {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ticket serrated notch mask helpers */
+.ticket-notch-left,
+.ticket-notch-right {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #0B0B0C;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.ticket-notch-left {
+  left: -12px;
+}
+
+.ticket-notch-right {
+  right: -12px;
+}
+
+/* Scrollbar hiding for clean chip bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ================= TS//27 PRECISION CUSTOM CURSOR ================= */
+.ts-cursor-layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  overflow: hidden;
+}
+
+.ts-cursor-dot,
+.ts-cursor-ring {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  will-change: transform, opacity, width, height;
+  opacity: 0;
+}
+
+.ts-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  background-color: #F15A24;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ts-cursor-ring {
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -16px;
+  border: 1px solid rgba(241, 90, 36, 0.58);
+  background-color: transparent;
+  transition:
+    opacity 0.22s ease,
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.ts-cursor-dot[data-visible="true"],
+.ts-cursor-ring[data-visible="true"] {
+  opacity: 1;
+}
+
+/* Interactive button state: restrained orange-amber expansion */
+.ts-cursor-ring[data-state="button"] {
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+  border-color: rgba(241, 90, 36, 0.9);
+  background-color: rgba(241, 90, 36, 0.12);
+}
+
+.ts-cursor-dot[data-state="button"] {
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  background-color: #E8A044;
+}
+
+/* Interactive link state: distinct crisp ivory/amber halo */
+.ts-cursor-ring[data-state="link"] {
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: -20px;
+  border-color: rgba(232, 160, 68, 0.85);
+  background-color: rgba(232, 160, 68, 0.08);
+}
+
+.ts-cursor-dot[data-state="link"] {
+  background-color: #F2EFE8;
+}
+
+/* Interactive speaker card state: refined precision reticle */
+.ts-cursor-ring[data-state="card"] {
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  margin-top: -29px;
+  border-color: rgba(242, 239, 232, 0.82);
+  background-color: rgba(241, 90, 36, 0.08);
+  box-shadow: 0 0 0 1px rgba(241, 90, 36, 0.35);
+}
+
+.ts-cursor-dot[data-state="card"] {
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  background-color: #F15A24;
+}
+
+/* Tactile press feedback */
+.ts-cursor-ring[data-pressed="true"] {
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  border-color: #F15A24;
+}
+
+/* Hide native cursor ONLY on fine-pointer desktop when custom cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor [role="tab"],
+  html.has-custom-cursor [role="radio"] {
+    cursor: none !important;
+  }
+
+  /* Restore native cursor inside terminal, inputs, and editable areas */
+  html.has-custom-cursor #signal-terminal-panel,
+  html.has-custom-cursor #signal-terminal-panel *,
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select,
+  html.has-custom-cursor [contenteditable="true"] {
+    cursor: auto !important;
+  }
+
+  html.has-custom-cursor input[type="text"],
+  html.has-custom-cursor input[type="email"],
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+
+  html.has-custom-cursor input[type="range"] {
+    cursor: pointer !important;
+  }
+}
+
+/* ================= AMBIENT AUDIO WAVEFORM & SLIDER ================= */
+@keyframes ambient-wave {
+  0%, 100% {
+    height: 3px;
+  }
+  50% {
+    height: var(--wave-peak, 12px);
+  }
+}
+
+.ambient-wave-bar {
+  height: 4px;
+  animation: ambient-wave 1.15s ease-in-out infinite;
+}
+
+.ts-volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+.ts-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #F15A24;
+  border: 1px solid #0B0B0C;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.ts-volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #E8A044;
+}
+
+.ts-volume-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #F15A24;
+  border: 1px solid #0B0B0C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-wave-bar {
+    animation: none !important;
+    height: 8px;
+  }
+}
