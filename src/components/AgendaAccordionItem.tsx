@@ -10,12 +10,14 @@ interface AgendaAccordionItemProps {
   session: AgendaSession;
   isOpen: boolean;
   onToggle: () => void;
+  isHighlighted?: boolean;
 }
 
 export function AgendaAccordionItem({
   session,
   isOpen,
   onToggle,
+  isHighlighted = false,
 }: AgendaAccordionItemProps) {
   const { isSessionSaved, toggleSession } = useSummit();
   const saved = isSessionSaved(session.id);
@@ -24,8 +26,13 @@ export function AgendaAccordionItem({
 
   return (
     <div
-      className={`border-b border-line-light transition-colors duration-300 ${
-        isOpen ? "bg-obsidian/[0.03]" : "hover:bg-obsidian/[0.018]"
+      id={`agenda-row-${session.id}`}
+      className={`scroll-mt-24 border-b border-line-light transition-all duration-500 ${
+        isHighlighted
+          ? "border-l-2 border-l-signal bg-signal/[0.11] ring-1 ring-inset ring-signal/45"
+          : isOpen
+          ? "bg-obsidian/[0.03]"
+          : "hover:bg-obsidian/[0.018]"
       }`}
     >
       <h3>

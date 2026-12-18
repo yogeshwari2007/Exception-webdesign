@@ -1,20 +1,74 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bookmark } from "lucide-react";
-import { AGENDA_DAYS, type AgendaDayKey } from "@/data/agenda";
+import { AGENDA_DAYS, ALL_SESSIONS, type AgendaDayKey } from "@/data/agenda";
 import { AgendaAccordionItem } from "./AgendaAccordionItem";
 import { useSummit } from "./SummitContext";
 
 export function AgendaSection() {
-  const { savedSessionIds, openMySignal } = useSummit();
+  const { savedSessionIds, openMySignal, focusedAgendaRequest } = useSummit();
   const [activeDay, setActiveDay] = useState<AgendaDayKey>("day1");
   // Allow multiple expanded items smoothly; open the first keynote by default
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
     "d1-mira": true,
     "d2-aarav": true,
   });
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const highlightTimerRef = useRef<number | null>(null);
+
+  // Switch day, expand, highlight & scroll to session when triggered by Personalise Your Signal
+  useEffect(() => {
+    if (!focusedAgendaRequest) return;
+    const target = ALL_SESSIONS.find(
+      (s) => s.id === focusedAgendaRequest.sessionId
+    );
+    if (!target) return;
+
+    setActiveDay(target.dayKey);
+    setExpandedIds((prev) => ({ ...prev, [target.id]: true }));
+    setHighlightedId(target.id);
+
+    if (highlightTimerRef.current !== null) {
+      window.clearTimeout(highlightTimerRef.current);
+    }
+    highlightTimerRef.current = window.setTimeout(() => {
+      setHighlightedId(null);
+      highlightTimerRef.current = null;
+    }, 3800);
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const scrollTimer = window.setTimeout(() => {
+      const row = document.getElementById(`agenda-row-${target.id}`);
+      if (row) {
+        row.scrollIntoView({
+          behavior: prefersReduced ? "auto" : "smooth",
+          block: "center",
+        });
+      } else {
+        document.getElementById("agenda")?.scrollIntoView({
+          behavior: prefersReduced ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    }, 340);
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+    };
+  }, [focusedAgendaRequest]);
+
+  useEffect(() => {
+    return () => {
+      if (highlightTimerRef.current !== null) {
+        window.clearTimeout(highlightTimerRef.current);
+      }
+    };
+  }, []);
 
   const currentDay =
     AGENDA_DAYS.find((d) => d.key === activeDay) ?? AGENDA_DAYS[0];
@@ -168,6 +222,7 @@ export function AgendaSection() {
                 session={session}
                 isOpen={Boolean(expandedIds[session.id])}
                 onToggle={() => toggleItem(session.id)}
+                isHighlighted={highlightedId === session.id}
               />
             ))}
           </motion.div>

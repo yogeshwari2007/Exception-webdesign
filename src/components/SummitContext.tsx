@@ -46,6 +46,10 @@ interface SummitContextValue {
   closeTerminal: () => void;
   toggleTerminal: () => void;
 
+  // Cross-section agenda session focus (e.g. from Personalise Your Signal)
+  focusedAgendaRequest: { sessionId: string; token: number } | null;
+  focusAgendaSession: (sessionId: string) => void;
+
   // Toasts
   toasts: ToastMessage[];
   dismissToast: (id: number) => void;
@@ -64,6 +68,10 @@ export function SummitProvider({ children }: { children: React.ReactNode }) {
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [isMySignalOpen, setIsMySignalOpen] = useState(false);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  const [focusedAgendaRequest, setFocusedAgendaRequest] = useState<{
+    sessionId: string;
+    token: number;
+  } | null>(null);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   // Safely read persisted itinerary from localStorage
@@ -200,6 +208,11 @@ export function SummitProvider({ children }: { children: React.ReactNode }) {
     setIsTerminalOpen((prev) => !prev);
   }, []);
 
+  const focusAgendaSession = useCallback((sessionId: string) => {
+    if (!VALID_SESSION_IDS.has(sessionId)) return;
+    setFocusedAgendaRequest({ sessionId, token: Date.now() });
+  }, []);
+
   // Global ESC key handler for active overlays
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -233,6 +246,8 @@ export function SummitProvider({ children }: { children: React.ReactNode }) {
       openTerminal,
       closeTerminal,
       toggleTerminal,
+      focusedAgendaRequest,
+      focusAgendaSession,
       toasts,
       dismissToast,
       pushToast,
@@ -255,6 +270,8 @@ export function SummitProvider({ children }: { children: React.ReactNode }) {
       openTerminal,
       closeTerminal,
       toggleTerminal,
+      focusedAgendaRequest,
+      focusAgendaSession,
       toasts,
       dismissToast,
       pushToast,

@@ -3,6 +3,7 @@ import { SignalProgress } from "@/components/SignalProgress";
 import { HeroSequence } from "@/components/HeroSequence";
 import { AboutSection } from "@/components/AboutSection";
 import { SpeakerSection } from "@/components/SpeakerSection";
+import { PersonaliseSignalSection } from "@/components/PersonaliseSignalSection";
 import { AgendaSection } from "@/components/AgendaSection";
 import { EventCountdown } from "@/components/EventCountdown";
 import { TicketSection } from "@/components/TicketSection";
@@ -29,6 +30,7 @@ export default function HomePage() {
         <HeroSequence />
         <AboutSection />
         <SpeakerSection />
+        <PersonaliseSignalSection />
         <AgendaSection />
         <EventCountdown />
         <TicketSection />
